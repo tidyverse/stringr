@@ -41,6 +41,21 @@ test_that("can extract a group", {
   expect_equal(str_extract("abc", "(.).(.)", group = 2), "c")
 })
 
+test_that("can extract named groups in the requested order", {
+  string <- c(first = "bag of flour", second = "bag of sugar", third = "milk")
+  pattern <- "(?<item>[a-z]+) of (?<kind>[a-z]+)"
+
+  expect_equal(
+    str_extract(string, pattern, group = "kind"),
+    c(first = "flour", second = "sugar", third = NA_character_)
+  )
+  expect_equal(
+    str_extract(string, pattern, group = c("kind", "item")),
+    str_extract(string, pattern, group = c(2, 1))
+  )
+  expect_equal(str_extract(character(), pattern, group = "kind"), character())
+})
+
 test_that("can use fixed() and coll()", {
   expect_equal(str_extract("x.x", fixed(".")), ".")
   expect_equal(str_extract_all("x.x.", fixed(".")), list(c(".", ".")))

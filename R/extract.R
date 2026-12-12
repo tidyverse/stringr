@@ -4,8 +4,9 @@
 #' `str_extract_all()` extracts all matches from each string.
 #'
 #' @inheritParams str_count
-#' @param group If supplied, instead of returning the complete match, will
-#'   return the matched text from the specified capturing group.
+#' @param group If supplied, return the matched text from one or more
+#'   capturing groups. Select groups by position or, with a single regular
+#'   expression containing named groups, by name.
 #' @seealso [str_match()] to extract matched groups;
 #'   [stringi::stri_extract()] for the underlying implementation.
 #' @param simplify A boolean.
@@ -13,6 +14,8 @@
 #'   * `TRUE`: returns a character matrix.
 #' @return
 #' * `str_extract()`: a character vector the same length as `string`/`pattern`.
+#'   With multiple groups and multiple input rows, returns a character matrix
+#'   with one column per selected group.
 #' * `str_extract_all()`: a list of character vectors the same length as
 #'   `string`/`pattern`.
 #' @export
@@ -26,6 +29,7 @@
 #' str_extract(shopping_list, "([a-z]+) of ([a-z]+)")
 #' str_extract(shopping_list, "([a-z]+) of ([a-z]+)", group = 1)
 #' str_extract(shopping_list, "([a-z]+) of ([a-z]+)", group = 2)
+#' str_extract(shopping_list, "(?<item>[a-z]+) of (?<kind>[a-z]+)", group = "kind")
 #'
 #' # Extract all matches
 #' str_extract_all(shopping_list, "[a-z]+")
@@ -40,7 +44,11 @@
 #' str_extract_all("This is, surprisingly, a sentence.", boundary("word"))
 str_extract <- function(string, pattern, group = NULL) {
   if (!is.null(group)) {
-    out <- str_match(string, pattern)[, group + 1]
+    matches <- str_match(string, pattern)
+    if (!is.character(group)) {
+      group <- group + 1
+    }
+    out <- matches[, group]
     return(preserve_names_if_possible(string, pattern, out))
   }
 

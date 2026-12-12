@@ -28,8 +28,9 @@ Match character, word, line and sentence boundaries with
 \code{\link[=boundary]{boundary()}}. The empty string, \code{""}, is equivalent to
 \code{boundary("character")}.}
 
-\item{group}{If supplied, instead of returning the complete match, will
-return the matched text from the specified capturing group.}
+\item{group}{If supplied, return the matched text from one or more
+capturing groups. Select groups by position or, with a single regular
+expression containing named groups, by name.}
 
 \item{simplify}{A boolean.
 \itemize{
@@ -40,6 +41,8 @@ return the matched text from the specified capturing group.}
 \value{
 \itemize{
 \item \code{str_extract()}: a character vector the same length as \code{string}/\code{pattern}.
+With multiple groups and multiple input rows, returns a character matrix
+with one column per selected group.
 \item \code{str_extract_all()}: a list of character vectors the same length as
 \code{string}/\code{pattern}.
 }
@@ -58,6 +61,7 @@ str_extract(shopping_list, "\\\\b[a-z]{1,4}\\\\b")
 str_extract(shopping_list, "([a-z]+) of ([a-z]+)")
 str_extract(shopping_list, "([a-z]+) of ([a-z]+)", group = 1)
 str_extract(shopping_list, "([a-z]+) of ([a-z]+)", group = 2)
+str_extract(shopping_list, "(?<item>[a-z]+) of (?<kind>[a-z]+)", group = "kind")
 
 # Extract all matches
 str_extract_all(shopping_list, "[a-z]+")
