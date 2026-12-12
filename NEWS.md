@@ -3,6 +3,8 @@
 * `str_dup()` now recycles `string` to the length of `times` when `sep` is
   supplied, instead of failing with a subscript out of bounds error.
 
+* `str_extract()` can select capture groups by name (#603).
+
 # stringr 1.6.0
 
 ## Breaking changes
