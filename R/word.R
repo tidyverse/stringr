@@ -24,6 +24,20 @@
 #' word(str, 1, sep = fixed('..'))
 #' word(str, 2, sep = fixed('..'))
 word <- function(string, start = 1L, end = start, sep = fixed(" ")) {
+  # For the first word we only need the first separator in each string.
+  if (
+    is_bare_character(string) &&
+      is.null(dim(string)) &&
+      (identical(start, 1L) || identical(start, 1)) &&
+      identical(start, end) &&
+      is_string(sep) &&
+      nzchar(sep)
+  ) {
+    last <- str_locate(string, sep)[, "start"] - 1L
+    last[is.na(last)] <- -1L
+    return(str_sub(string, 1L, last))
+  }
+
   args <- vctrs::vec_recycle_common(string = string, start = start, end = end)
   string <- args$string
   start <- args$start
