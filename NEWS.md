@@ -1,5 +1,7 @@
 # stringr (development version)
 
+* `word()` is faster when extracting the first word of each string (@EinMaulwurf, #109).
+
 * `str_dup()` now recycles `string` to the length of `times` when `sep` is
   supplied, instead of failing with a subscript out of bounds error.
 
